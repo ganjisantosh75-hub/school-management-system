@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./component/ProtectedRoute";
 import TeacherProtectedRoute from "./component/teacher/TeacherProtectedRoute";
 import TeacherAttendanceHistory from "./pages/TeacherAttendanceHistory";
@@ -574,6 +574,11 @@ function App() {
       />
 
       <Route path="/student-login" element={<StudentLogin />} />
+
+      {/* Redirects & 404 Fallback */}
+      <Route path="/register" element={<Navigate to="/login" replace />} />
+      <Route path="/login/register" element={<Navigate to="/login" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
 
     </Routes>
 
