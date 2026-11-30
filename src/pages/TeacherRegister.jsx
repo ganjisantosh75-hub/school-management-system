@@ -67,7 +67,7 @@ function TeacherRegister() {
         return;
       }
 
-      navigate("/teacher-login", {
+      navigate("/teacher/login", {
         replace: true,
       });
     } catch (error) {
@@ -186,12 +186,24 @@ function TeacherRegister() {
         </form>
 
         <div className="text-center mt-7">
-          <Link
-            to="/teacher-login"
-            className="text-purple-700 font-semibold"
-          >
-            ← Back to Teacher Login
-          </Link>
+          <p className="text-gray-500 text-sm">
+            Already have a teacher account?{" "}
+            <Link
+              to="/teacher/login"
+              className="text-purple-700 font-semibold hover:underline"
+            >
+              Login here
+            </Link>
+          </p>
+
+          <div className="mt-4 pt-4 border-t border-gray-100">
+            <Link
+              to="/"
+              className="text-gray-500 hover:text-gray-800 text-sm"
+            >
+              ← Back to Website
+            </Link>
+          </div>
         </div>
 
       </div>

@@ -4,7 +4,7 @@ function TeacherProtectedRoute({ children }) {
   const token = localStorage.getItem("teacherToken");
 
   if (!token) {
-    return <Navigate to="/teacher-login" replace />;
+    return <Navigate to="/teacher/login" replace />;
   }
 
   return children;

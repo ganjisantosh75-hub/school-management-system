@@ -103,31 +103,23 @@ function App() {
       <Route path="/apply" element={<Apply />} />
       <Route path="/teacher-profile" element={<TeacherProfile />} />
 
-      {/* Login */}
+      {/* Public Login -> Student Login */}
+      <Route path="/login" element={<StudentLogin />} />
+      <Route path="/student-login" element={<StudentLogin />} />
+      <Route path="/student/register" element={<StudentRegister />} />
+      <Route path="/register/student" element={<StudentRegister />} />
 
-      <Route path="/login" element={<LoginPortal />} />
+      {/* Admin Dedicated Routes */}
       <Route path="/admin/login" element={<Login />} />
       <Route path="/login/admin" element={<Login />} />
-      <Route
-        path="/admin/register"
-        element={<AdminRegister />}
-      />
-      <Route
-        path="/register/admin"
-        element={<AdminRegister />}
-      />
+      <Route path="/admin/register" element={<AdminRegister />} />
+      <Route path="/register/admin" element={<AdminRegister />} />
 
-
+      {/* Teacher Dedicated Routes */}
+      <Route path="/teacher/login" element={<TeacherLogin />} />
       <Route path="/teacher-login" element={<TeacherLogin />} />
-      <Route
-    path="/register/teacher"
-    element={<TeacherRegister />}
-  />
-
-   <Route
-    path="/register/student"
-    element={<StudentRegister />}
-  />
+      <Route path="/teacher/register" element={<TeacherRegister />} />
+      <Route path="/register/teacher" element={<TeacherRegister />} />
 
 
       {/* Dashboard */}
@@ -572,8 +564,6 @@ function App() {
         path="/student-fees"
         element={<StudentFees />}
       />
-
-      <Route path="/student-login" element={<StudentLogin />} />
 
       {/* Redirects & 404 Fallback */}
       <Route path="/register" element={<Navigate to="/login" replace />} />

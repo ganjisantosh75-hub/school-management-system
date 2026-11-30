@@ -12,17 +12,19 @@ function TeacherLogin() {
 
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
+    if (error) setError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+    setError("");
     setLoading(true);
 
     try {
@@ -50,18 +52,16 @@ function TeacherLogin() {
           JSON.stringify(data.teacher)
         );
 
-        alert("Login Successful");
-
         navigate("/teacher-dashboard");
       } else {
-        alert(data.message);
+        setError(data.message || "Invalid email or password");
       }
-    } catch (error) {
-      console.log(error);
-      alert("Server Error");
+    } catch (err) {
+      console.log(err);
+      setError("Server connection failed. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
@@ -120,9 +120,15 @@ function TeacherLogin() {
 
           </div>
 
+          {error && (
+            <div className="mt-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm">
+              ⚠️ {error}
+            </div>
+          )}
+
           <form
             onSubmit={handleSubmit}
-            className="mt-10"
+            className="mt-6"
           >
 
             {/* Email */}
@@ -199,15 +205,23 @@ function TeacherLogin() {
 
           </form>
 
-          <div className="text-center mt-8">
-
+          <p className="text-center mt-6 text-gray-600 text-sm">
+            Don't have a teacher account?{" "}
             <Link
-              to="/login"
+              to="/teacher/register"
               className="text-purple-700 font-semibold hover:underline"
             >
-              ← Back to Login Portal
+              Register here
             </Link>
+          </p>
 
+          <div className="text-center mt-6 pt-4 border-t border-gray-100">
+            <Link
+              to="/"
+              className="text-gray-500 hover:text-gray-800 text-sm font-medium transition"
+            >
+              ← Back to Website
+            </Link>
           </div>
 
         </div>
