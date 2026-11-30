@@ -354,11 +354,11 @@ function Login() {
   };
 
   // ==========================================
-  // Back to Login Portal
+  // Back to Website Home
   // ==========================================
 
   const handleBack = () => {
-    navigate("/login");
+    navigate("/");
   };
 
   return (
@@ -546,7 +546,7 @@ function Login() {
 
             </form>
 
-            {/* Back to Login Portal */}
+            {/* Back to Website */}
             <div className="text-center mt-8">
 
               <button
@@ -555,7 +555,7 @@ function Login() {
                 disabled={loading}
                 className="text-purple-600 hover:text-purple-800 font-semibold text-base sm:text-lg transition disabled:opacity-50"
               >
-                ← Back to Login Portal
+                ← Back to Website
               </button>
 
             </div>

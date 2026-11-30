@@ -112,14 +112,6 @@ import { Link } from "react-router-dom";
 function LoginPortal() {
     const portals = [
         {
-            icon: "👨‍💼",
-            title: "Admin",
-            description:
-                "Manage admissions, teachers, students, fees, results and complete school records.",
-            loginPath: "/login/admin",
-            registerPath: "/register/admin",
-        },
-        {
             icon: "👨‍🏫",
             title: "Teacher",
             description:
@@ -169,7 +161,7 @@ function LoginPortal() {
                 {/* =========================
                     LOGIN / REGISTER PORTALS
                 ========================= */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6 lg:gap-8">
 
                     {portals.map((portal) => (
                         <div

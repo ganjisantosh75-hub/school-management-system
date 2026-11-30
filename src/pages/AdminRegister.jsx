@@ -65,7 +65,7 @@ function AdminRegister() {
       }
 
       // No alert
-      navigate("/login/admin", {
+      navigate("/admin/login", {
         replace: true,
       });
     } catch (error) {
@@ -169,11 +169,20 @@ function AdminRegister() {
         </p>
 
         <Link
-          to="/login/admin"
-          className="block text-center text-blue-700 font-semibold mt-2"
+          to="/admin/login"
+          className="block text-center text-blue-700 font-semibold mt-2 hover:underline"
         >
           Login
         </Link>
+
+        <div className="text-center mt-4 pt-4 border-t border-gray-100">
+          <Link
+            to="/"
+            className="text-gray-500 hover:text-gray-700 text-sm"
+          >
+            ← Back to Website
+          </Link>
+        </div>
 
       </div>
     </div>

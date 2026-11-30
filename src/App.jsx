@@ -106,7 +106,12 @@ function App() {
       {/* Login */}
 
       <Route path="/login" element={<LoginPortal />} />
+      <Route path="/admin/login" element={<Login />} />
       <Route path="/login/admin" element={<Login />} />
+      <Route
+        path="/admin/register"
+        element={<AdminRegister />}
+      />
       <Route
         path="/register/admin"
         element={<AdminRegister />}

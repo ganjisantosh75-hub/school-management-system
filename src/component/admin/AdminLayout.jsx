@@ -5,7 +5,7 @@ function AdminLayout({ children }) {
 
   const handleLogout = () => {
     localStorage.removeItem("token");
-    navigate("/login/admin");
+    navigate("/admin/login");
   };
 
   return (
