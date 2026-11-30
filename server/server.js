@@ -54,13 +54,24 @@ app.use(
 );
 
 // ==============================
-// Test Route
+// Test & Health Routes
 // ==============================
 
 app.get("/", (req, res) => {
-  res.status(200).send(
-    "KAMALAM PUBLIC SCHOOL Backend Running Successfully 🚀"
-  );
+  const isConnected = mongoose.connection.readyState === 1;
+  res.status(200).json({
+    message: "KAMALAM PUBLIC SCHOOL Backend Running Successfully 🚀",
+    database: isConnected ? "Connected" : "Disconnected",
+  });
+});
+
+app.get("/api/health", (req, res) => {
+  const isConnected = mongoose.connection.readyState === 1;
+  res.status(isConnected ? 200 : 503).json({
+    status: isConnected ? "ok" : "database_disconnected",
+    database: isConnected ? "Connected" : "Disconnected",
+    readyState: mongoose.connection.readyState,
+  });
 });
 
 // ==============================
@@ -124,14 +135,27 @@ if (!MONGO_URI) {
 
 console.log("Connecting to MongoDB...");
 
+mongoose.connection.on("connected", () => {
+  console.log("✅ MongoDB Connected successfully");
+});
+
+mongoose.connection.on("error", (error) => {
+  console.error("❌ MongoDB Connection Error:", error.message);
+});
+
+mongoose.connection.on("disconnected", () => {
+  console.warn("⚠️ MongoDB Disconnected");
+});
+
 mongoose
-  .connect(MONGO_URI)
+  .connect(MONGO_URI, {
+    serverSelectionTimeoutMS: 8000,
+  })
   .then(async () => {
-    console.log("✅ MongoDB Connected");
     await createDefaultAdmin();
   })
   .catch((error) => {
-    console.error("❌ MongoDB Connection Error:", error.message);
+    console.error("❌ Initial MongoDB Connection Error:", error.message);
   });
 
 app.listen(PORT, () => {

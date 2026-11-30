@@ -61,9 +61,14 @@ export const registerAdmin = async (req, res) => {
   } catch (error) {
     console.error("ADMIN REGISTER ERROR:", error);
 
+    const isDbTimeout = error.message && error.message.includes("buffering timed out");
+    const message = isDbTimeout
+      ? "Database connection timed out. Kripya MongoDB Atlas me 'Network Access' -> IP '0.0.0.0/0' allow karein."
+      : error.message;
+
     res.status(500).json({
       success: false,
-      message: error.message,
+      message,
     });
   }
 };
@@ -134,9 +139,14 @@ export const loginAdmin = async (req, res) => {
   } catch (error) {
     console.error("LOGIN ERROR:", error);
 
+    const isDbTimeout = error.message && error.message.includes("buffering timed out");
+    const message = isDbTimeout
+      ? "Database connection timed out. Kripya MongoDB Atlas me 'Network Access' -> IP '0.0.0.0/0' allow karein."
+      : error.message;
+
     res.status(500).json({
       success: false,
-      message: error.message,
+      message,
     });
   }
 };
