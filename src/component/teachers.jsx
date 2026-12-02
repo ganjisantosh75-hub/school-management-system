@@ -7,25 +7,25 @@ const teachers = [
     {
         id: 1,
         image: teacher1,
-        name: "Dr. Rajesh Sharma",
+        name: "Anita Varma",
         subject: "Principal",
     },
     {
         id: 2,
         image: teacher2,
-        name: "Anita Verma",
+        name: "Dr. Rajesh Sharma",
         subject: "Mathematics",
     },
     {
         id: 3,
         image: teacher3,
-        name: "Rohit Patel",
+        name: "Neha Singh",
         subject: "Science",
     },
     {
         id: 4,
         image: teacher4,
-        name: "Neha Singh",
+        name: "Rohit Patel",
         subject: "English",
     },
 ];
