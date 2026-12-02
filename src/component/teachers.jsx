@@ -25,7 +25,7 @@ const teachers = [
     {
         id: 4,
         image: teacher4,
-        name: "Rohit Patel",
+        name: "Richa Mishra",
         subject: "English",
     },
 ];
